@@ -224,6 +224,17 @@
                         tools:visibility="visible" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAjustesEquipoLogin"
+                        style="@style/Boton.Secundario"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/login_ajustes_equipo"
+                        android:visibility="gone"
+                        app:icon="@drawable/ic_tablet"
+                        app:iconGravity="textStart"
+                        tools:visibility="visible" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnIngresar"
                         style="@style/Boton.Primario"
                         android:layout_width="match_parent"
