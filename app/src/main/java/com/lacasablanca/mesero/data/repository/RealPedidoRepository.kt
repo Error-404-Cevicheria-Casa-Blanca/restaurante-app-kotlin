@@ -129,8 +129,13 @@ class RealPedidoRepository(
         if (mesaId <= 0L) return Resultado.Fallo(ErrorApp.VALIDACION)
 
         return try {
-            val pedido = api.obtenerPedidoDeMesa(mesaId)
-            Resultado.Exito(pedido?.aDominio() ?: PedidoExistente.VACIO)
+            // El backend devuelve todos los pedidos de la mesa ordenados por
+            // fecha descendente. Se muestra la comanda activa mas reciente y
+            // se ignoran los pedidos ya cobrados o anulados.
+            val pedidos = api.obtenerPedidoDeMesa(mesaId)
+            val activo = pedidos.firstOrNull { it.estado !in ESTADOS_CERRADOS }
+                ?: pedidos.firstOrNull()
+            Resultado.Exito(activo?.aDominio() ?: PedidoExistente.VACIO)
         } catch (e: HttpException) {
             // Una mesa sin pedido responde 404: no es un error de pantalla,
             // simplemente no hay lineas que mostrar en modo lectura.
@@ -191,5 +196,8 @@ class RealPedidoRepository(
     private companion object {
         const val CODIGO_CONFLICTO = 409
         const val CODIGO_NO_ENCONTRADO = 404
+
+        /** Estados que ya no representan una comanda abierta de la mesa. */
+        val ESTADOS_CERRADOS = setOf("COBRADO", "ANULADO")
     }
 }

@@ -28,11 +28,13 @@ interface PedidosApi {
     ): PedidoResponseDto
 
     /**
-     * PRB-83: pedido activo de una mesa OCUPADA. La forma de la respuesta se
-     * documenta como ASSUMPTION en [PedidoExistenteDto] hasta cerrar PRB-82.
+     * PRB-83: pedidos de una mesa OCUPADA. `GET /api/v1/pedidos?mesa_id=X`
+     * devuelve un array (`PedidoController.java:58-67`), ordenado por
+     * `fecha_creacion` descendente (`PedidoService.java:421-431`). El
+     * repositorio elige el pedido activo.
      */
     @GET("api/v1/pedidos")
-    suspend fun obtenerPedidoDeMesa(@Query("mesa_id") mesaId: Long): PedidoExistenteDto?
+    suspend fun obtenerPedidoDeMesa(@Query("mesa_id") mesaId: Long): List<PedidoExistenteDto>
 
     /**
      * PRB-88: listado de pedidos para la pantalla Pedidos. Se piden todos y el

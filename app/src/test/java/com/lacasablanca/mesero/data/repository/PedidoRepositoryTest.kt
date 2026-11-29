@@ -32,23 +32,25 @@ class PedidoRepositoryTest {
 
     @Test
     fun `consulta el pedido de la mesa y lo mapea a dominio`() = runTest {
-        coEvery { api.obtenerPedidoDeMesa(7L) } returns PedidoExistenteDto(
-            id = 55L,
-            mesaId = 7L,
-            estado = "PENDIENTE",
-            items = listOf(
-                ItemPedidoExistenteDto(
-                    productoId = 10L,
-                    nombre = "Ceviche Clásico",
-                    cantidad = 2,
-                    precioUnitario = BigDecimal("48.00"),
-                    notas = "sin picante"
-                ),
-                ItemPedidoExistenteDto(
-                    productoId = 13L,
-                    nombre = "Chicha Morada 1L",
-                    cantidad = 1,
-                    precioUnitario = BigDecimal("15.00")
+        coEvery { api.obtenerPedidoDeMesa(7L) } returns listOf(
+            PedidoExistenteDto(
+                id = 55L,
+                mesaId = 7L,
+                estado = "PENDIENTE",
+                items = listOf(
+                    ItemPedidoExistenteDto(
+                        productoId = 10L,
+                        nombre = "Ceviche Clásico",
+                        cantidad = 2,
+                        precioUnitario = BigDecimal("48.00"),
+                        notas = "sin picante"
+                    ),
+                    ItemPedidoExistenteDto(
+                        productoId = 13L,
+                        nombre = "Chicha Morada 1L",
+                        cantidad = 1,
+                        precioUnitario = BigDecimal("15.00")
+                    )
                 )
             )
         )
@@ -76,13 +78,41 @@ class PedidoRepositoryTest {
     }
 
     @Test
-    fun `una respuesta vacia (204) se traduce a pedido vacio`() = runTest {
-        coEvery { api.obtenerPedidoDeMesa(7L) } returns null
+    fun `un array vacio se traduce a pedido vacio`() = runTest {
+        coEvery { api.obtenerPedidoDeMesa(7L) } returns emptyList()
 
         val resultado = repositorio.obtenerPedidoDeMesa(7L)
 
         assertTrue(resultado is Resultado.Exito)
         assertTrue((resultado as Resultado.Exito).datos.lineas.isEmpty())
+    }
+
+    @Test
+    fun `elige la comanda activa mas reciente e ignora la cobrada`() = runTest {
+        coEvery { api.obtenerPedidoDeMesa(7L) } returns listOf(
+            PedidoExistenteDto(
+                id = 56L,
+                mesaId = 7L,
+                estado = "PENDIENTE",
+                items = listOf(
+                    ItemPedidoExistenteDto(
+                        productoId = 12L,
+                        nombre = "Arroz con Mariscos",
+                        cantidad = 1,
+                        precioUnitario = BigDecimal("45.00"),
+                        estado = "PENDIENTE"
+                    )
+                )
+            ),
+            PedidoExistenteDto(id = 40L, mesaId = 7L, estado = "COBRADO", items = emptyList())
+        )
+
+        val resultado = repositorio.obtenerPedidoDeMesa(7L)
+
+        val pedido = (resultado as Resultado.Exito).datos
+        assertEquals(56L, pedido.pedidoId)
+        assertEquals("PENDIENTE", pedido.estado)
+        assertEquals(1, pedido.lineas.size)
     }
 
     @Test
