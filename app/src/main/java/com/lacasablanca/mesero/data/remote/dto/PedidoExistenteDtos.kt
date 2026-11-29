@@ -10,13 +10,13 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 /**
- * GET /api/v1/pedidos?mesa_id=X (PRB-83, depende de PRB-82).
+ * Un elemento de `GET /api/v1/pedidos?mesa_id=X` (PRB-83).
  *
- * El contrato v1 todavia no fija la forma de esta respuesta: se asume el
- * pedido activo de la mesa con una lista `items` y los datos del plato
- * (`producto_id`, `nombre`, `precio_unitario`, `cantidad`, `notas`).
- * Los `alternate` toleran los nombres que suele usar el backend Java para el
- * detalle consolidado. Si cambia, solo se ajusta este DTO.
+ * El endpoint devuelve un **array** de `PedidoResponse` ordenado por fecha
+ * descendente; cada elemento trae `items` con el detalle consolidado
+ * (`DetallePedidoResponse`: `id`, `producto_id`, `producto_nombre`,
+ * `precio_unitario`, `cantidad`, `notas`, `subtotal`, `estado`,
+ * `modificadores`). Los `alternate` toleran variantes del nombre del detalle.
  */
 data class PedidoExistenteDto(
     val id: Long? = null,
