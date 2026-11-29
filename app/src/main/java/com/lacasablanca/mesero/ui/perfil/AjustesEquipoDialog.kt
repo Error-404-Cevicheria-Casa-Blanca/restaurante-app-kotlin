@@ -22,7 +22,9 @@ import kotlinx.coroutines.launch
 /**
  * Dialogo de Ajustes de equipo (PRB-99) reutilizable por el Perfil y por el
  * Login. Construye el `MaterialAlertDialog`, observa el estado del
- * [AjustesEquipoViewModel] y lo dibuja.
+ * [AjustesEquipoViewModel] y lo dibuja. El flag [actualizandoCampos] evita que
+ * el `setText` programatico dispare `doAfterTextChanged` y borre el aviso de
+ * "Configuracion guardada" (H2).
  */
 class AjustesEquipoDialog(
     private val contexto: Context,
@@ -34,6 +36,7 @@ class AjustesEquipoDialog(
     private var dialogo: AlertDialog? = null
     private var contenido: DialogAjustesEquipoBinding? = null
     private var observacion: Job? = null
+    private var actualizandoCampos = false
 
     fun mostrar() {
         if (dialogo != null) return
@@ -46,10 +49,14 @@ class AjustesEquipoDialog(
             .create()
 
         vistas.entradaAjustesUrl.doAfterTextChanged {
-            viewModel.onUrlCambiada(it?.toString().orEmpty())
+            if (!actualizandoCampos) {
+                viewModel.onUrlCambiada(it?.toString().orEmpty())
+            }
         }
         vistas.entradaAjustesTerminal.doAfterTextChanged {
-            viewModel.onTerminalCambiada(it?.toString().orEmpty())
+            if (!actualizandoCampos) {
+                viewModel.onTerminalCambiada(it?.toString().orEmpty())
+            }
         }
         vistas.btnGuardarAjustes.setOnClickListener { viewModel.guardar() }
         vistas.btnCancelarAjustes.setOnClickListener { viewModel.cerrar() }
@@ -83,11 +90,16 @@ class AjustesEquipoDialog(
             return
         }
 
-        if (vistas.entradaAjustesUrl.text?.toString() != estado.url) {
-            vistas.entradaAjustesUrl.setText(estado.url)
-        }
-        if (vistas.entradaAjustesTerminal.text?.toString() != estado.terminal) {
-            vistas.entradaAjustesTerminal.setText(estado.terminal)
+        actualizandoCampos = true
+        try {
+            if (vistas.entradaAjustesUrl.text?.toString() != estado.url) {
+                vistas.entradaAjustesUrl.setText(estado.url)
+            }
+            if (vistas.entradaAjustesTerminal.text?.toString() != estado.terminal) {
+                vistas.entradaAjustesTerminal.setText(estado.terminal)
+            }
+        } finally {
+            actualizandoCampos = false
         }
 
         vistas.inputAjustesUrl.error = estado.errorUrl?.let { contexto.getString(it.mensajeRes()) }
