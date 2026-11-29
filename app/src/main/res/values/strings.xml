@@ -23,6 +23,7 @@
     <string name="login_error_rol">Este usuario no tiene acceso a la app de meseros</string>
     <string name="login_error_terminal">El terminal configurado no está registrado. Revisa Ajustes de equipo.</string>
     <string name="login_error_generico">Ocurrió un error. Inténtalo de nuevo.</string>
+    <string name="login_ajustes_equipo">Revisar ajustes de equipo</string>
     <string name="login_version">Versión %1$s</string>
     <string name="marca_footer_version">Versión %1$s · Cevichería Restaurante</string>
     <string name="login_modo_demo">Modo demostración: datos de prueba, sin conexión al servidor.</string>

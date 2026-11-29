@@ -14,6 +14,14 @@ enum class ErrorLogin {
     DESCONOCIDO
 }
 
+/**
+ * Solo un terminal no registrado o un fallo de red justifican abrir Ajustes de
+ * equipo desde el login (PRB-99, H1). En cualquier otro error la configuracion
+ * del equipo no es la causa.
+ */
+val ErrorLogin?.requiereAjustesEquipo: Boolean
+    get() = this == ErrorLogin.TERMINAL_INVALIDO || this == ErrorLogin.RED
+
 data class LoginUiState(
     val usuario: String = "",
     val clave: String = "",

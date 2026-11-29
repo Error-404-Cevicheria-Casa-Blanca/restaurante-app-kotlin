@@ -28,6 +28,8 @@ import com.lacasablanca.mesero.core.GenericViewModelFactory
 import com.lacasablanca.mesero.data.repository.FakeAuthRepository
 import com.lacasablanca.mesero.databinding.ActivityLoginBinding
 import com.lacasablanca.mesero.ui.main.MainActivity
+import com.lacasablanca.mesero.ui.perfil.AjustesEquipoDialog
+import com.lacasablanca.mesero.ui.perfil.AjustesEquipoViewModel
 import kotlinx.coroutines.launch
 
 /**
@@ -48,8 +50,16 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    /** Dialogo de Ajustes de equipo para recuperar el login (PRB-99, H1). */
+    private val ajustesViewModel: AjustesEquipoViewModel by viewModels {
+        GenericViewModelFactory {
+            AjustesEquipoViewModel(contenedor.equipoPreferencias)
+        }
+    }
+
     private var mostrarClavePintado: Boolean? = null
     private var navegando = false
+    private var dialogoAjustes: AjustesEquipoDialog? = null
     private var botonesPin: List<MaterialButton> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +77,7 @@ class LoginActivity : AppCompatActivity() {
         configurarModoDemoPin()
         binding.btnIngresar.setOnClickListener { viewModel.ingresar() }
         binding.btnIngresarPin.setOnClickListener { viewModel.alternarModoPin() }
+        binding.btnAjustesEquipoLogin.setOnClickListener { mostrarAjustesEquipo() }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -191,6 +202,7 @@ class LoginActivity : AppCompatActivity() {
         aplicarModo(estado.modoPin)
         aplicarCargando(estado)
         aplicarError(estado.error)
+        aplicarBotonAjustes(estado.error)
         aplicarPuntosPin(estado)
     }
 
@@ -242,6 +254,21 @@ class LoginActivity : AppCompatActivity() {
         binding.textoError.isVisible = hayError
         error?.let { binding.textoError.text = getString(it.mensajeRes()) }
         aplicarBordeErrorCampos(hayError)
+    }
+
+    /** Solo se ofrece recuperar Ajustes si el error es de terminal o de red. */
+    private fun aplicarBotonAjustes(error: ErrorLogin?) {
+        binding.btnAjustesEquipoLogin.isVisible = error.requiereAjustesEquipo
+    }
+
+    private fun mostrarAjustesEquipo() {
+        val dialogo = dialogoAjustes ?: AjustesEquipoDialog(
+            contexto = this,
+            inflater = layoutInflater,
+            viewModel = ajustesViewModel,
+            lifecycleOwner = this
+        ).also { dialogoAjustes = it }
+        dialogo.mostrar()
     }
 
     private fun aplicarPuntosPin(estado: LoginUiState) {
@@ -312,6 +339,12 @@ class LoginActivity : AppCompatActivity() {
         ErrorLogin.ROL_NO_PERMITIDO -> R.string.login_error_rol
         ErrorLogin.TERMINAL_INVALIDO -> R.string.login_error_terminal
         ErrorLogin.DESCONOCIDO -> R.string.login_error_generico
+    }
+
+    override fun onDestroy() {
+        dialogoAjustes?.dismiss()
+        dialogoAjustes = null
+        super.onDestroy()
     }
 
     private companion object {
