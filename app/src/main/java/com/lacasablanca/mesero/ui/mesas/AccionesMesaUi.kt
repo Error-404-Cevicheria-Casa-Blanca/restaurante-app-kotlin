@@ -115,6 +115,14 @@ internal class AccionesMesaUi(
                 .map { it.itemId }
                 .filter { it > 0L }
             if (ids.isEmpty()) {
+                binding.errorDividir.text = fragment.getString(R.string.division_seleccion_requerida)
+                binding.errorDividir.isVisible = true
+                return@setOnClickListener
+            }
+            // El backend exige que quede al menos un plato en la cuenta origen
+            // (PedidoService.dividirMesa); se avisa sin enviar el 409.
+            if (ids.size >= lineas.size) {
+                binding.errorDividir.text = fragment.getString(R.string.division_error_todos)
                 binding.errorDividir.isVisible = true
                 return@setOnClickListener
             }

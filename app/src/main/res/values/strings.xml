@@ -127,6 +127,7 @@
     <string name="division_sin_platos">Esta mesa no tiene platos enviados que se puedan dividir.</string>
     <string name="division_continuar">Continuar</string>
     <string name="division_seleccion_requerida">Selecciona al menos un plato para continuar.</string>
+    <string name="division_error_todos">Debe quedar al menos un plato en la cuenta original.</string>
     <string name="cd_division_plato">%1$s, cantidad %2$d, %3$s</string>
     <string name="division_item_cantidad">x%1$d</string>
     <string name="plato_sin_nombre">Plato</string>
