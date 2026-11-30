@@ -35,7 +35,8 @@ class AjustesEquipoViewModel(
                 guardado = false,
                 errorUrl = null,
                 errorTerminal = null,
-                errorGeneral = false
+                errorGeneral = false,
+                avisoTerminalAlIniciar = false
             )
         }
     }
@@ -46,13 +47,25 @@ class AjustesEquipoViewModel(
 
     fun onUrlCambiada(valor: String) {
         _estado.update {
-            it.copy(url = valor, errorUrl = null, errorGeneral = false, guardado = false)
+            it.copy(
+                url = valor,
+                errorUrl = null,
+                errorGeneral = false,
+                guardado = false,
+                avisoTerminalAlIniciar = false
+            )
         }
     }
 
     fun onTerminalCambiada(valor: String) {
         _estado.update {
-            it.copy(terminal = valor, errorTerminal = null, errorGeneral = false, guardado = false)
+            it.copy(
+                terminal = valor,
+                errorTerminal = null,
+                errorGeneral = false,
+                guardado = false,
+                avisoTerminalAlIniciar = false
+            )
         }
     }
 
@@ -65,7 +78,8 @@ class AjustesEquipoViewModel(
                 guardado = false,
                 errorUrl = null,
                 errorTerminal = null,
-                errorGeneral = false
+                errorGeneral = false,
+                avisoTerminalAlIniciar = false
             )
         }
         viewModelScope.launch(ioDispatcher) {
@@ -85,7 +99,8 @@ class AjustesEquipoViewModel(
                     guardando = false,
                     guardado = true,
                     url = resultado.configuracion.serverUrl,
-                    terminal = resultado.configuracion.terminalCodigo
+                    terminal = resultado.configuracion.terminalCodigo,
+                    avisoTerminalAlIniciar = true
                 )
             }
 
@@ -93,11 +108,14 @@ class AjustesEquipoViewModel(
                 it.copy(
                     guardando = false,
                     errorUrl = resultado.errorUrl,
-                    errorTerminal = resultado.errorTerminal
+                    errorTerminal = resultado.errorTerminal,
+                    avisoTerminalAlIniciar = false
                 )
             }
 
-            null -> _estado.update { it.copy(guardando = false, errorGeneral = true) }
+            null -> _estado.update {
+                it.copy(guardando = false, errorGeneral = true, avisoTerminalAlIniciar = false)
+            }
         }
     }
 }

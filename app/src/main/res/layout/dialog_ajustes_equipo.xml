@@ -91,6 +91,18 @@
             tools:text="TERM-02" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <TextView
+        android:id="@+id/textoAjustesTerminalAyuda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/inter"
+        android:text="@string/ajustes_equipo_terminal_ayuda"
+        android:textColor="@color/marea_tx3"
+        android:textSize="11.5sp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
     <LinearLayout
         android:id="@+id/filaGuardandoAjustes"
         android:layout_width="match_parent"
