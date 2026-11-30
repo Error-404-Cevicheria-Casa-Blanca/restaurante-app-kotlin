@@ -106,6 +106,7 @@ class AjustesEquipoDialog(
         vistas.inputAjustesTerminal.error =
             estado.errorTerminal?.let { contexto.getString(it.mensajeRes()) }
         vistas.textoAjustesAyuda.isVisible = estado.errorUrl == null
+        vistas.textoAjustesTerminalAyuda.isVisible = estado.avisoTerminalAlIniciar
         vistas.filaGuardandoAjustes.isVisible = estado.guardando
         vistas.textoAjustesExito.isVisible = estado.guardado
         vistas.textoAjustesErrorGeneral.isVisible = estado.errorGeneral

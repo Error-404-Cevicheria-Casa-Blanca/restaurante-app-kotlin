@@ -105,6 +105,39 @@ class AjustesEquipoViewModelTest {
     }
 
     @Test
+    fun `guardar valido avisa que el terminal se valida al iniciar sesion`() =
+        runTest(testDispatcher) {
+            val repo = FakeConfiguracionEquipo()
+            repo.resultado = ResultadoConfiguracion.Guardado(
+                ConfiguracionEquipo("https://casa-blanca.local/", "TERM-99")
+            )
+            val viewModel = AjustesEquipoViewModel(repo, testDispatcher)
+            viewModel.abrir()
+            viewModel.onTerminalCambiada("TERM-99")
+
+            viewModel.guardar()
+            advanceUntilIdle()
+
+            val estado = viewModel.estado.value
+            assertTrue(estado.guardado)
+            assertTrue(estado.avisoTerminalAlIniciar)
+        }
+
+    @Test
+    fun `editar el terminal oculta el aviso de validacion`() = runTest(testDispatcher) {
+        val repo = FakeConfiguracionEquipo()
+        val viewModel = AjustesEquipoViewModel(repo, testDispatcher)
+        viewModel.abrir()
+        viewModel.guardar()
+        advanceUntilIdle()
+        assertTrue(viewModel.estado.value.avisoTerminalAlIniciar)
+
+        viewModel.onTerminalCambiada("TERM-02")
+
+        assertFalse(viewModel.estado.value.avisoTerminalAlIniciar)
+    }
+
+    @Test
     fun `un fallo inesperado muestra el error general`() = runTest(testDispatcher) {
         val repo = FakeConfiguracionEquipo()
         repo.excepcion = IllegalStateException("disco lleno")

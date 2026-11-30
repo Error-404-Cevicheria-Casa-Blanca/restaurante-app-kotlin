@@ -15,5 +15,6 @@ data class AjustesEquipoUiState(
     val guardado: Boolean = false,
     val errorUrl: ErrorUrl? = null,
     val errorTerminal: ErrorTerminal? = null,
-    val errorGeneral: Boolean = false
+    val errorGeneral: Boolean = false,
+    val avisoTerminalAlIniciar: Boolean = false
 )

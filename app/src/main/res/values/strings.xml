@@ -571,6 +571,7 @@
     <string name="ajustes_equipo_url">URL del servidor</string>
     <string name="ajustes_equipo_url_ayuda">En producción usa https:// y termina la URL con una barra.</string>
     <string name="ajustes_equipo_terminal">Código de terminal</string>
+    <string name="ajustes_equipo_terminal_ayuda">Se validará al iniciar sesión.</string>
     <string name="ajustes_equipo_guardar">Guardar</string>
     <string name="ajustes_equipo_guardando">Guardando…</string>
     <string name="ajustes_equipo_guardado">Configuración guardada. Las próximas peticiones y el siguiente inicio de sesión usarán estos datos.</string>
