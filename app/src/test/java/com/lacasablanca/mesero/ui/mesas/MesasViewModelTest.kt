@@ -717,4 +717,38 @@ class MesasViewModelTest {
 
             coVerify(exactly = 1) { mesaRepository.transferirMesa(origen.id, destino.id) }
         }
+
+    @Test
+    fun `una segunda accion se ignora mientras el mapa se refresca tras el exito`() =
+        runTest(testDispatcher) {
+            val origen = mesas.first { it.estado == EstadoMesa.OCUPADA }
+            val destino = mesas.first { it.estaLibre }
+            var lecturas = 0
+            coEvery { mesaRepository.listarMesas() } coAnswers {
+                lecturas++
+                if (lecturas == 2) delay(1_000L)
+                Resultado.Exito(mesas)
+            }
+            coEvery {
+                mesaRepository.dividirMesa(origen.id, listOf(501L), destino.id)
+            } returns Resultado.Exito(
+                DivisionMesa(origen.id, destino.id, 100L, 200L, BigDecimal("96.00"))
+            )
+
+            val viewModel = crearViewModel()
+            escucharEventos(viewModel)
+            advanceUntilIdle()
+
+            viewModel.dividirMesa(origen, listOf(501L), destino)
+            advanceTimeBy(10L)
+            assertEquals(AccionMesa.DIVIDIR, viewModel.estado.value.accionEnCurso)
+
+            viewModel.dividirMesa(origen, listOf(501L), destino)
+            advanceUntilIdle()
+
+            assertNull(viewModel.estado.value.accionEnCurso)
+            coVerify(exactly = 1) {
+                mesaRepository.dividirMesa(origen.id, listOf(501L), destino.id)
+            }
+        }
 }

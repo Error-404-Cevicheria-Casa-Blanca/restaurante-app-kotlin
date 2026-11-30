@@ -170,6 +170,7 @@ class MesasViewModel(
      * CUENTA_SOLICITADA se gestiona antes, en la Activity (abre el cobro).
      */
     fun seleccionarMesa(mesa: Mesa) {
+        if (accionBloqueada()) return
         when (mesa.estado) {
             EstadoMesa.LIBRE -> abrirMesaLibre(mesa)
             EstadoMesa.OCUPADA -> _eventos.trySend(MesasEvento.IrAComandaLectura(mesa))
@@ -227,6 +228,7 @@ class MesasViewModel(
 
     /** PRB-93: abre el menu premium de acciones de la mesa. */
     fun abrirAcciones(mesa: Mesa) {
+        if (accionBloqueada()) return
         _eventos.trySend(MesasEvento.MostrarAcciones(mesa))
     }
 
@@ -236,6 +238,7 @@ class MesasViewModel(
      * detalle y no acepta inventarlos.
      */
     fun prepararDivision(mesa: Mesa) {
+        if (accionBloqueada()) return
         val repositorio = pedidoRepository
         if (repositorio == null) {
             _eventos.trySend(MesasEvento.Aviso(AvisoMesas.SIN_PLATOS_DIVIDIR, mesa))
@@ -265,6 +268,7 @@ class MesasViewModel(
 
     /** PRB-93: candidatas para unir a [mesa] (que actua como destino). */
     fun prepararFusion(mesa: Mesa) {
+        if (accionBloqueada()) return
         val destinos = destinosParaFusion(mesa)
         if (destinos.isEmpty()) {
             _eventos.trySend(MesasEvento.Aviso(AvisoMesas.SIN_DESTINOS, mesa))
@@ -275,6 +279,7 @@ class MesasViewModel(
 
     /** PRB-93: candidatas que pueden recibir el pedido de [mesa]. */
     fun prepararTransferencia(mesa: Mesa) {
+        if (accionBloqueada()) return
         val destinos = destinosParaTransferencia(mesa)
         if (destinos.isEmpty()) {
             _eventos.trySend(MesasEvento.Aviso(AvisoMesas.SIN_DESTINOS, mesa))
@@ -363,37 +368,48 @@ class MesasViewModel(
         total: BigDecimal?,
         platos: Int?
     ) {
-        _estado.update { it.copy(accionEnCurso = null) }
-        _eventos.send(
-            MesasEvento.AccionMesaCompletada(
-                accion = accion,
-                mesaOrigen = origen,
-                mesaDestino = destino,
-                total = total,
-                platos = platos
+        try {
+            _eventos.send(
+                MesasEvento.AccionMesaCompletada(
+                    accion = accion,
+                    mesaOrigen = origen,
+                    mesaDestino = destino,
+                    total = total,
+                    platos = platos
+                )
             )
-        )
-        // Refresco silencioso: el mapa ya no muestra el dialogo y la grilla no
-        // debe parpadear. El polling sigue funcionando por su cuenta.
-        cargarMesas(mostrarAviso = false, mostrarCargando = false, silencioso = true)
+            // Refresco silencioso: el mapa ya no muestra el dialogo y la grilla no
+            // debe parpadear. El polling sigue funcionando por su cuenta. La accion
+            // permanece bloqueada hasta que el mapa refleja el nuevo estado, para
+            // que una operacion inmediata no use destinos obsoletos (409).
+            cargarMesas(mostrarAviso = false, mostrarCargando = false, silencioso = true)
+        } finally {
+            _estado.update { it.copy(accionEnCurso = null) }
+        }
     }
 
     private suspend fun manejarFalloAccion(error: ErrorApp, mesa: Mesa) {
-        _estado.update { it.copy(accionEnCurso = null) }
-        when (error) {
-            ErrorApp.SESION_EXPIRADA -> manejarSesionExpirada()
-            ErrorApp.CONFLICTO -> {
-                // Un 409 en estas operaciones significa que alguna mesa cambio
-                // de estado. Se avisa y se refresca para que el mapa refleje la
-                // realidad antes de reintentar.
-                _eventos.send(MesasEvento.Aviso(AvisoMesas.CONFLICTO_ACCION, mesa))
-                cargarMesas(mostrarCargando = false, silencioso = true)
-            }
+        try {
+            when (error) {
+                ErrorApp.SESION_EXPIRADA -> manejarSesionExpirada()
+                ErrorApp.CONFLICTO -> {
+                    // Un 409 en estas operaciones significa que alguna mesa cambio
+                    // de estado. Se avisa y se refresca para que el mapa refleje la
+                    // realidad antes de reintentar.
+                    _eventos.send(MesasEvento.Aviso(AvisoMesas.CONFLICTO_ACCION, mesa))
+                    cargarMesas(mostrarCargando = false, silencioso = true)
+                }
 
-            ErrorApp.RED -> _eventos.send(MesasEvento.Aviso(AvisoMesas.ERROR_RED, mesa))
-            else -> _eventos.send(MesasEvento.Aviso(AvisoMesas.ERROR_ACCION, mesa))
+                ErrorApp.RED -> _eventos.send(MesasEvento.Aviso(AvisoMesas.ERROR_RED, mesa))
+                else -> _eventos.send(MesasEvento.Aviso(AvisoMesas.ERROR_ACCION, mesa))
+            }
+        } finally {
+            _estado.update { it.copy(accionEnCurso = null) }
         }
     }
+
+    /** Evita operar con el mapa cacheado mientras se refresca tras una accion. */
+    private fun accionBloqueada(): Boolean = _estado.value.accionEnCurso != null
 
     private suspend fun manejarFalloPreparacion(error: ErrorApp, mesa: Mesa) {
         when (error) {
