@@ -18,6 +18,7 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.HttpException
@@ -94,6 +95,50 @@ class RealAuthRepositoryTest {
 
         assertTrue(resultado is Resultado.Fallo)
         assertEquals(ErrorApp.SESION_EXPIRADA, (resultado as Resultado.Fallo).error)
+    }
+
+    @Test
+    fun `cerrar sesion avisa al backend antes de limpiar la sesion local`() = runTest {
+        sessionManager.iniciar(
+            Sesion(token = "token-vigente", usuario = Usuario(1L, "mozo_01", "MOZO"))
+        )
+        var tokenDuranteLogout: String? = null
+        coEvery { api.logout() } answers {
+            tokenDuranteLogout = sessionManager.sesion?.token
+            Response.success(Unit)
+        }
+
+        repositorio.cerrarSesion()
+
+        assertEquals("token-vigente", tokenDuranteLogout)
+        assertNull(sessionManager.sesion)
+        coVerify(exactly = 1) { api.logout() }
+    }
+
+    @Test
+    fun `si el logout falla por red la sesion local se limpia igual`() = runTest {
+        sessionManager.iniciar(
+            Sesion(token = "token-vigente", usuario = Usuario(1L, "mozo_01", "MOZO"))
+        )
+        coEvery { api.logout() } throws IOException("sin red")
+
+        repositorio.cerrarSesion()
+
+        assertNull(sessionManager.sesion)
+        coVerify(exactly = 1) { api.logout() }
+    }
+
+    @Test
+    fun `un logout con 401 no impide limpiar la sesion local`() = runTest {
+        sessionManager.iniciar(
+            Sesion(token = "token-vigente", usuario = Usuario(1L, "mozo_01", "MOZO"))
+        )
+        val cuerpo = "{\"mensaje\":\"token invalido\"}".toResponseBody("application/json".toMediaType())
+        coEvery { api.logout() } returns Response.error(401, cuerpo)
+
+        repositorio.cerrarSesion()
+
+        assertNull(sessionManager.sesion)
     }
 
     private fun errorHttp(codigo: Int): HttpException {

@@ -182,8 +182,18 @@ class RealAuthRepository(
         }
     }
 
+    /**
+     * PRB-46/H6: avisa al backend antes de borrar la sesion local para que
+     * revoque el JWT. Si no hay red, la sesion local se cierra igualmente.
+     */
     override suspend fun cerrarSesion() {
-        sessionManager.cerrar()
+        try {
+            api.logout()
+        } catch (e: IOException) {
+            // Sin red: el token local se descarta en el finally.
+        } finally {
+            sessionManager.cerrar()
+        }
     }
 
     /** Terminal configurado en Ajustes; BuildConfig solo es el valor inicial. */
