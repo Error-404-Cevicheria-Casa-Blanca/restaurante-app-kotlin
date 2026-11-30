@@ -137,15 +137,17 @@ class LoginViewModel(
         ErrorApp.CREDENCIALES -> ErrorLogin.CREDENCIALES
         ErrorApp.RED -> ErrorLogin.RED
         ErrorApp.ROL_NO_PERMITIDO -> ErrorLogin.ROL_NO_PERMITIDO
-        // El backend solo devuelve 400 en /auth/login cuando el terminal no
-        // existe o esta inactivo (los campos vacios se validan en la app).
-        ErrorApp.VALIDACION -> ErrorLogin.TERMINAL_INVALIDO
+        // /auth/login responde 400 cuando el terminal no existe o esta inactivo
+        // (los campos vacios se validan en la app).
+        ErrorApp.TERMINAL_INVALIDO, ErrorApp.VALIDACION -> ErrorLogin.TERMINAL_INVALIDO
         else -> ErrorLogin.DESCONOCIDO
     }
 
     private fun ErrorApp.aErrorLoginPin(): ErrorLogin = when (this) {
         ErrorApp.CREDENCIALES -> ErrorLogin.PIN_INCORRECTO
         ErrorApp.BLOQUEADO -> ErrorLogin.BLOQUEADO
+        // Terminal no registrado/inactivo: mismo trato que el login por clave (H9).
+        ErrorApp.TERMINAL_INVALIDO -> ErrorLogin.TERMINAL_INVALIDO
         ErrorApp.VALIDACION -> ErrorLogin.VALIDACION
         ErrorApp.RED -> ErrorLogin.RED
         ErrorApp.ROL_NO_PERMITIDO -> ErrorLogin.ROL_NO_PERMITIDO

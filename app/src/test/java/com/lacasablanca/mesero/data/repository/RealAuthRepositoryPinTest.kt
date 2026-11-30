@@ -85,6 +85,19 @@ class RealAuthRepositoryPinTest {
     }
 
     @Test
+    fun `un 400 de terminal no registrado devuelve TERMINAL_INVALIDO`() = runTest {
+        coEvery { api.validarPin(any()) } throws errorHttp(
+            400,
+            "{\"mensaje\":\"Terminal inválida o no registrada: TERM-99\"}"
+        )
+
+        assertEquals(
+            ErrorApp.TERMINAL_INVALIDO,
+            errorDe(repositorio.iniciarSesionPorPin("mozo_01", "1234"))
+        )
+    }
+
+    @Test
     fun `un 403 devuelve rol no permitido`() = runTest {
         coEvery { api.validarPin(any()) } throws errorHttp(403)
 
@@ -123,8 +136,11 @@ class RealAuthRepositoryPinTest {
         return (resultado as Resultado.Fallo).error
     }
 
-    private fun errorHttp(codigo: Int): HttpException {
-        val cuerpo = "{\"mensaje\":\"error\"}".toResponseBody("application/json".toMediaType())
+    private fun errorHttp(
+        codigo: Int,
+        cuerpoJson: String = "{\"mensaje\":\"error\"}"
+    ): HttpException {
+        val cuerpo = cuerpoJson.toResponseBody("application/json".toMediaType())
         return HttpException(Response.error<Any>(codigo, cuerpo))
     }
 

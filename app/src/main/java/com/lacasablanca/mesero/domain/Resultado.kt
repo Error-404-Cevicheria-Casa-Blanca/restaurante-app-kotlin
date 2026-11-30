@@ -28,6 +28,9 @@ enum class ErrorApp {
     /** 423 Locked: la mesa/cuenta esta bloqueada temporalmente. */
     BLOQUEADO,
     VALIDACION,
+
+    /** 400 al autenticar: el terminal configurado no existe o esta inactivo (PRB-46/H9). */
+    TERMINAL_INVALIDO,
     NO_ENCONTRADO,
     SERVIDOR,
     DESCONOCIDO

@@ -36,8 +36,9 @@ class RealAuthRepository(
             )
             persistirSesion(respuesta)
         } catch (e: HttpException) {
-            // 401 en login = credenciales invalidas; 403 = rol sin acceso (D10).
+            // 400 en login = terminal invalido; 401 = credenciales; 403 = rol (D10).
             val error = when (e.code()) {
+                400 -> e.errorDeTerminal()
                 401 -> ErrorApp.CREDENCIALES
                 403 -> ErrorApp.ROL_NO_PERMITIDO
                 else -> errorDesdeCodigoHttp(e.code())
@@ -67,7 +68,7 @@ class RealAuthRepository(
             persistirSesion(respuesta)
         } catch (e: HttpException) {
             val error = when (e.code()) {
-                400 -> ErrorApp.VALIDACION
+                400 -> e.errorDeTerminal()
                 401 -> ErrorApp.CREDENCIALES
                 403 -> ErrorApp.ROL_NO_PERMITIDO
                 423 -> ErrorApp.BLOQUEADO
@@ -188,6 +189,19 @@ class RealAuthRepository(
     /** Terminal configurado en Ajustes; BuildConfig solo es el valor inicial. */
     private fun terminalConfigurado(): String? =
         terminalCodigo().trim().takeIf { it.isNotBlank() }
+
+    /**
+     * Distingue un 400 de terminal (no registrado o inactivo) de otros 400 de
+     * validacion leyendo el mensaje del backend (PRB-46/H9). El backend responde
+     * "Terminal invalida o no registrada" o "Terminal inactiva".
+     */
+    private fun HttpException.errorDeTerminal(): ErrorApp =
+        if (esErrorDeTerminal()) ErrorApp.TERMINAL_INVALIDO else ErrorApp.VALIDACION
+
+    private fun HttpException.esErrorDeTerminal(): Boolean {
+        val cuerpo = runCatching { response()?.errorBody()?.string() }.getOrNull().orEmpty()
+        return cuerpo.contains("terminal", ignoreCase = true)
+    }
 
     private fun TurnoDto.aDominio(): Turno = Turno(
         id = id ?: 0L,

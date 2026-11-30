@@ -149,6 +149,43 @@ class LoginViewModelTest {
     }
 
     @Test
+    fun `un terminal invalido en el login por PIN muestra su mensaje y ofrece ajustes`() =
+        runTest(testDispatcher) {
+            coEvery { authRepository.iniciarSesionPorPin("mozo_01", "1234") } returns
+                Resultado.Fallo(ErrorApp.TERMINAL_INVALIDO)
+
+            val viewModel = LoginViewModel(authRepository, testDispatcher)
+            advanceUntilIdle()
+
+            viewModel.onUsuarioCambiado("mozo_01")
+            viewModel.alternarModoPin()
+            listOf('1', '2', '3', '4').forEach { viewModel.agregarDigitoPin(it) }
+            advanceUntilIdle()
+
+            assertEquals(ErrorLogin.TERMINAL_INVALIDO, viewModel.estado.value.error)
+            assertTrue(viewModel.estado.value.error.requiereAjustesEquipo)
+            assertFalse(viewModel.estado.value.cargando)
+        }
+
+    @Test
+    fun `un 400 de PIN en el login por PIN se mantiene como validacion sin ajustes`() =
+        runTest(testDispatcher) {
+            coEvery { authRepository.iniciarSesionPorPin("mozo_01", "1234") } returns
+                Resultado.Fallo(ErrorApp.VALIDACION)
+
+            val viewModel = LoginViewModel(authRepository, testDispatcher)
+            advanceUntilIdle()
+
+            viewModel.onUsuarioCambiado("mozo_01")
+            viewModel.alternarModoPin()
+            listOf('1', '2', '3', '4').forEach { viewModel.agregarDigitoPin(it) }
+            advanceUntilIdle()
+
+            assertEquals(ErrorLogin.VALIDACION, viewModel.estado.value.error)
+            assertFalse(viewModel.estado.value.error.requiereAjustesEquipo)
+        }
+
+    @Test
     fun `si ya hay sesion guardada navega sin pedir credenciales`() = runTest(testDispatcher) {
         coEvery { authRepository.sesionGuardada() } returns sesion
 
