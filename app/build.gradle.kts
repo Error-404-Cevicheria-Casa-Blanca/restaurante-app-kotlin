@@ -90,8 +90,8 @@ android {
         // PRB-95: 26 (Android 8.0) para tablets de produccion y jurado. Ver D35.
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
