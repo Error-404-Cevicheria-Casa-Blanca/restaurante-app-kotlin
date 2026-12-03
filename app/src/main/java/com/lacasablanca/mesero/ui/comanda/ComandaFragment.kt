@@ -318,7 +318,8 @@ class ComandaFragment : Fragment(), CarritoBottomSheet.Listener {
                     carritoViewModel.aumentarCantidad(producto.id)
                 }
             },
-            alDisminuir = { producto -> carritoViewModel.disminuirCantidad(producto.id) }
+            alDisminuir = { producto -> carritoViewModel.disminuirCantidad(producto.id) },
+            proveedorBaseUrl = { contenedor.equipoPreferencias.urlActual() }
         )
 
         prepararLayoutManagerCatalogo()

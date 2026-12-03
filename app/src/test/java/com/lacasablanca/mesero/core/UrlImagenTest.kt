@@ -54,6 +54,19 @@ class UrlImagenTest {
     }
 
     @Test
+    fun `respeta base dinamica distinta a buildconfig`() {
+        val resultado = resolverUrlImagen(
+            "https://otro-servidor/",
+            "/static/catalogo/img/platos/ceviche.png"
+        )
+
+        assertEquals(
+            "https://otro-servidor/static/catalogo/img/platos/ceviche.png",
+            resultado
+        )
+    }
+
+    @Test
     fun `una imagen vacia devuelve null`() {
         assertNull(resolverUrlImagen(baseUrl, ""))
     }
