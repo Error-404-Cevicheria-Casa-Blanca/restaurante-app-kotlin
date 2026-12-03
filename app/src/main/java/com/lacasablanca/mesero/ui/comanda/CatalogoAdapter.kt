@@ -10,7 +10,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.lacasablanca.mesero.BuildConfig
 import com.lacasablanca.mesero.R
+import com.lacasablanca.mesero.core.resolverUrlImagen
 import com.lacasablanca.mesero.databinding.ItemCatalogoEncabezadoBinding
 import com.lacasablanca.mesero.databinding.ItemCatalogoProductoBinding
 import com.lacasablanca.mesero.domain.model.Producto
@@ -27,7 +29,8 @@ import com.lacasablanca.mesero.ui.common.formatearMoneda
 class CatalogoAdapter(
     private val alAgregar: (Producto) -> Unit,
     private val alAumentar: (Producto) -> Unit,
-    private val alDisminuir: (Producto) -> Unit
+    private val alDisminuir: (Producto) -> Unit,
+    private val proveedorBaseUrl: () -> String = { BuildConfig.BASE_URL }
 ) : ListAdapter<FilaCatalogo, RecyclerView.ViewHolder>(DIFF) {
 
     private var cantidades: Map<Long, Int> = emptyMap()
@@ -77,7 +80,8 @@ class CatalogoAdapter(
                 cantidad = cantidades[fila.producto.id] ?: 0,
                 alAgregar = alAgregar,
                 alAumentar = alAumentar,
-                alDisminuir = alDisminuir
+                alDisminuir = alDisminuir,
+                proveedorBaseUrl = proveedorBaseUrl
             )
         }
     }
@@ -104,7 +108,8 @@ class CatalogoAdapter(
             cantidad: Int,
             alAgregar: (Producto) -> Unit,
             alAumentar: (Producto) -> Unit,
-            alDisminuir: (Producto) -> Unit
+            alDisminuir: (Producto) -> Unit,
+            proveedorBaseUrl: () -> String
         ) {
             val contexto = binding.root.context
             val mostrarStepper = producto.disponible && cantidad > 0
@@ -150,7 +155,7 @@ class CatalogoAdapter(
                 cantidad = cantidad,
                 mostrarStepper = mostrarStepper
             )
-            cargarImagen(producto)
+            cargarImagen(producto, proveedorBaseUrl)
         }
 
         /**
@@ -182,7 +187,7 @@ class CatalogoAdapter(
             cantidadMostrada = cantidad
         }
 
-        private fun cargarImagen(producto: Producto) {
+        private fun cargarImagen(producto: Producto, proveedorBaseUrl: () -> String) {
             val contexto = binding.root.context
             val respaldo = when {
                 producto.nombre.contains("ceviche", ignoreCase = true) -> R.drawable.img_ceviche
@@ -194,11 +199,15 @@ class CatalogoAdapter(
             binding.imagenProducto.contentDescription =
                 contexto.getString(R.string.cd_imagen_producto, producto.nombre)
 
-            if (!producto.imagenUrl.isNullOrBlank()) {
+            // PRB-99: el backend puede enviar `imagen_url` relativa ("/static/...").
+            // Se resuelve contra la URL efectiva del equipo (Ajustes), con
+            // BuildConfig.BASE_URL como fallback, antes de pasarla a Glide.
+            val urlImagen = resolverUrlImagen(proveedorBaseUrl(), producto.imagenUrl)
+            if (!urlImagen.isNullOrBlank()) {
                 binding.imagenProducto.scaleType = ImageView.ScaleType.CENTER_CROP
                 binding.imagenProducto.setPadding(0, 0, 0, 0)
                 Glide.with(binding.imagenProducto)
-                    .load(producto.imagenUrl)
+                    .load(urlImagen)
                     .placeholder(respaldo)
                     .error(respaldo)
                     .centerCrop()
