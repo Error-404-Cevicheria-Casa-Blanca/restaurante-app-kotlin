@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">La Casa Blanca Mesero</string>
+
+    <!-- Marca -->
+    <string name="marca_nombre">La Casa Blanca</string>
+    <string name="marca_lema">Sirviendo el mar con calidad</string>
+    <string name="marca_descripcion_logo">Logotipo de La Casa Blanca Restaurante</string>
+    <string name="marca_cevicheria">Cevichería Restaurante</string>
+    <string name="marca_sede">Sede Cajamarca · Salón Principal</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Bienvenido</string>
+    <string name="login_subtitulo">Ingresa con tu usuario de mesero</string>
+    <string name="login_usuario">Usuario</string>
+    <string name="login_clave">Contraseña</string>
+    <string name="login_ingresar">Ingresar</string>
+    <string name="login_mostrar_clave">Mostrar contraseña</string>
+    <string name="login_ocultar_clave">Ocultar contraseña</string>
+    <string name="login_error_campos">Ingresa tu usuario y contraseña</string>
+    <string name="login_error_credenciales">Usuario o contraseña incorrectos</string>
+    <string name="login_error_red">No se pudo conectar con el servidor. Revisa la red local e inténtalo de nuevo.</string>
+    <string name="login_error_rol">Este usuario no tiene acceso a la app de meseros</string>
+    <string name="login_error_terminal">El terminal configurado no está registrado. Revisa Ajustes de equipo.</string>
+    <string name="login_error_generico">Ocurrió un error. Inténtalo de nuevo.</string>
+    <string name="login_ajustes_equipo">Revisar ajustes de equipo</string>
+    <string name="login_version">Versión %1$s</string>
+    <string name="marca_footer_version">Versión %1$s · Cevichería Restaurante</string>
+    <string name="login_modo_demo">Modo demostración: datos de prueba, sin conexión al servidor.</string>
+    <string name="login_cargando">Ingresando…</string>
+    <string name="login_usar_pin">Ingresar con PIN</string>
+    <string name="login_usar_clave">Usar contraseña</string>
+    <string name="login_pin_instruccion">Escribe tu usuario y luego tu PIN de 4 dígitos</string>
+    <string name="login_error_usuario">Ingresa tu usuario para continuar</string>
+    <string name="login_error_pin">PIN incorrecto. Inténtalo de nuevo.</string>
+    <string name="login_error_pin_bloqueado">Cuenta bloqueada temporalmente tras varios intentos fallidos. Inténtalo de nuevo en 15 minutos.</string>
+    <string name="login_error_pin_formato">El PIN debe tener exactamente 4 dígitos numéricos.</string>
+
+    <!-- Mesas -->
+    <string name="mesas_titulo">Plano de Mesas</string>
+    <string name="mesas_saludo">Hola, %1$s</string>
+    <string name="mesas_filtro_titulo">Filtro rápido</string>
+    <string name="accion_actualizar">Actualizar</string>
+    <string name="accion_sincronizar">Sincronizar</string>
+    <string name="accion_cerrar_sesion">Cerrar sesión</string>
+    <string name="zona_todas">Todas</string>
+    <string name="chip_estado_con_contador">%1$s %2$d</string>
+    <string name="estado_libre">Libre</string>
+    <string name="estado_ocupada">Ocupada</string>
+    <string name="estado_atendida">Atendiendo</string>
+    <string name="estado_cuenta">Cuenta solicitada</string>
+    <string name="estado_desconocido">Estado desconocido</string>
+    <string name="estado_libre_plural">Libres</string>
+    <string name="estado_ocupada_plural">Ocupadas</string>
+    <string name="estado_atendida_plural">Atendidas</string>
+    <string name="estado_cuenta_plural">Cuenta solicitada</string>
+    <string name="estado_cuenta_corto">Cuenta</string>
+    <string name="leyenda_estados_mesa">Estados de mesa</string>
+    <string name="mesas_error_ayuda">No se pudo conectar con el servidor. Revisa la red local.</string>
+    <string name="leyenda_titulo">Estados de mesa</string>
+    <string name="mesa_titulo">Mesa %1$d</string>
+    <string name="mesa_solo_etiqueta">Mesa</string>
+    <string name="zona_con_contador">%1$s · %2$d</string>
+    <plurals name="mesa_capacidad">
+        <item quantity="one">%1$d persona</item>
+        <item quantity="other">%1$d personas</item>
+    </plurals>
+    <string name="mesa_descripcion">Mesa %1$d, %2$s, %3$s</string>
+    <string name="mesas_vacio">No hay mesas para estos filtros</string>
+    <string name="mesas_vacio_ayuda">Cambia la zona o el estado seleccionado.</string>
+    <string name="mesas_error">No se pudieron cargar las mesas</string>
+    <string name="accion_reintentar">Reintentar</string>
+    <string name="mesas_actualizadas">Mesas actualizadas</string>
+    <string name="mesas_polling_sin_conexion">Sin conexión con el servidor. El mapa se actualizará automáticamente.</string>
+    <string name="mesas_polling_error">No se pudo actualizar el mapa de mesas. Se reintentará automáticamente.</string>
+    <string name="mesa_no_libre">La mesa %1$d no está libre (estado: %2$s).</string>
+    <string name="mesa_tomada">La mesa %1$d acaba de ser tomada por otro mozo.</string>
+    <string name="sesion_expirada">Tu sesión expiró. Vuelve a ingresar.</string>
+    <string name="error_red">No se pudo conectar con el servidor. Revisa la red local.</string>
+    <string name="offline_banner">Sin conexión. Mostrando los últimos datos guardados.</string>
+    <string name="mesas_sin_conexion_no_abrir">Sin conexión: no se puede abrir una mesa nueva. Se habilitará al recuperar la red.</string>
+    <plurals name="outbox_pendientes">
+        <item quantity="one">%1$d pedido pendiente de sincronizar</item>
+        <item quantity="other">%1$d pedidos pendientes de sincronizar</item>
+    </plurals>
+    <string name="outbox_con_conflictos">%1$d con conflicto</string>
+    <string name="outbox_reintentar">Reintentar</string>
+    <string name="outbox_reintentando">Sincronizando…</string>
+    <string name="outbox_sincronizado">Cola sincronizada.</string>
+    <string name="outbox_quedan_pendientes">Quedan pedidos pendientes; se reintentará al recuperar la red.</string>
+    <string name="outbox_descartar">Descartar conflictos</string>
+    <string name="outbox_descartar_titulo">Descartar pedidos con conflicto</string>
+    <string name="outbox_descartar_mensaje">Se quitarán de la cola local los pedidos rechazados (409). No se enviarán al backend.</string>
+    <string name="outbox_conflictos_descartados">Conflictos descartados.</string>
+    <string name="error_abrir_mesa">No se pudo abrir la mesa. Inténtalo de nuevo.</string>
+    <string name="error_liberar_mesa">No se pudo liberar la mesa %1$d.</string>
+    <string name="error_generico">Ocurrió un error. Inténtalo de nuevo.</string>
+
+    <!-- Avisos del mapa de mesas (dialogos Material y snackbar) -->
+    <string name="accion_aceptar">Aceptar</string>
+    <string name="accion_entendido">Entendido</string>
+    <string name="aviso_mesa_icono_cd">Aviso de la mesa</string>
+    <string name="dialogo_mesa_titulo">Mesa %1$d</string>
+    <string name="mesa_dialogo_ocupada">La mesa %1$d está ocupada por otros comensales. Espera a que se libere para abrir una comanda.</string>
+    <string name="mesa_dialogo_atendida">La mesa %1$d ya está siendo atendida. Por ahora no se puede abrir otra comanda.</string>    <string name="mesa_dialogo_cuenta">La mesa %1$d pidió la cuenta. Acércate a cobrar antes de abrir otra comanda.</string>
+    <string name="mesa_dialogo_no_libre">La mesa %1$d no está libre para una nueva comanda.</string>
+    <string name="mesa_tomada_titulo">Mesa ocupada</string>
+    <string name="error_abrir_mesa_titulo">No se pudo abrir la mesa</string>
+    <string name="error_liberar_mesa_titulo">No se pudo actualizar la mesa</string>
+    <string name="error_red_titulo">Sin conexión</string>
+    <string name="sesion_expirada_titulo">Sesión finalizada</string>
+
+    <!-- Acciones de mesa: dividir, fusionar y transferir (PRB-93) -->
+    <string name="cd_acciones_mesa">Abrir acciones de la mesa %1$d</string>
+    <string name="acciones_mesa_titulo">Acciones de Mesa %1$d</string>
+    <string name="acciones_mesa_subtitulo">Elige la operación que deseas realizar.</string>
+    <string name="acciones_mesa_cerrar">Cerrar acciones de mesa</string>
+    <string name="accion_dividir_titulo">Dividir cuenta</string>
+    <string name="accion_dividir_descripcion">Separa platos en una cuenta nueva.</string>
+    <string name="accion_fusionar_titulo">Fusionar mesas</string>
+    <string name="accion_fusionar_descripcion">Une otra mesa ocupada a esta.</string>
+    <string name="accion_transferir_titulo">Transferir mesa</string>
+    <string name="accion_transferir_descripcion">Mueve el pedido a otra mesa disponible.</string>
+
+    <string name="division_titulo">Dividir cuenta · Mesa %1$d</string>
+    <string name="division_mensaje">Selecciona los platos que pasarán a la nueva cuenta.</string>
+    <string name="division_sin_platos">Esta mesa no tiene platos enviados que se puedan dividir.</string>
+    <string name="division_continuar">Continuar</string>
+    <string name="division_seleccion_requerida">Selecciona al menos un plato para continuar.</string>
+    <string name="division_error_todos">Debe quedar al menos un plato en la cuenta original.</string>
+    <string name="cd_division_plato">%1$s, cantidad %2$d, %3$s</string>
+    <string name="division_item_cantidad">x%1$d</string>
+    <string name="plato_sin_nombre">Plato</string>
+
+    <string name="destino_titulo_dividir">Mesa destino de la división</string>
+    <string name="destino_mensaje_dividir">Elige dónde quedará la nueva cuenta. Puedes usar la misma mesa.</string>
+    <string name="destino_titulo_fusionar">Unir otra mesa a la Mesa %1$d</string>
+    <string name="destino_mensaje_fusionar">Elige la mesa cuyos pedidos pasarán a la Mesa %1$d. La mesa elegida quedará libre.</string>
+    <string name="destino_titulo_transferir">Transferir Mesa %1$d</string>
+    <string name="destino_mensaje_transferir">Elige la mesa que recibirá el pedido. La Mesa %1$d quedará libre.</string>
+    <string name="destino_sin_opciones">No hay mesas disponibles para esta operación.</string>
+    <string name="destino_confirmar">Confirmar</string>
+    <string name="destino_cancelar">Cancelar</string>
+    <string name="destino_aplicando">Aplicando…</string>
+    <string name="destino_misma_mesa">Misma mesa (cuenta separada)</string>
+    <string name="cd_mesa_destino">Mesa %1$d, %2$s</string>
+
+    <plurals name="accion_exito_dividir">
+        <item quantity="one">División realizada: %1$d plato a la Mesa %2$d.</item>
+        <item quantity="other">División realizada: %1$d platos a la Mesa %2$d.</item>
+    </plurals>
+    <string name="accion_exito_fusionar">Mesa %1$d fusionada con la Mesa %2$d.</string>
+    <string name="accion_exito_transferir">Pedido transferido de la Mesa %1$d a la Mesa %2$d.</string>
+    <string name="accion_error_conflicto">No se pudo completar: la mesa ya está ocupada por otro mozo o cambió de estado. Actualiza el mapa e inténtalo de nuevo.</string>
+    <string name="accion_error_red">Sin conexión. No se pudo completar la operación; inténtalo de nuevo.</string>
+    <string name="accion_error_generica">No se pudo completar la operación de mesa.</string>
+    <string name="accion_sin_destinos">No hay mesas disponibles para esta operación.</string>
+    <string name="accion_dialogo_titulo">No se pudo completar</string>
+    <string name="accion_dialogo_icono_cd">Aviso de la operación de mesa</string>
+    <string name="accion_sin_platos_titulo">Sin platos para dividir</string>
+    <string name="accion_sin_destinos_titulo">Sin mesas disponibles</string>
+
+    <!-- Comanda (base, el catálogo llega en la siguiente entrega) -->
+    <string name="comanda_barra_titulo">Detalle de Mesa y Pedido</string>
+    <string name="comanda_titulo">Mesa %1$d · %2$s</string>
+    <string name="comanda_badge">En atención</string>
+    <string name="comanda_catalogo_titulo">Catálogo</string>
+    <string name="comanda_catalogo_demo">Datos de demostración</string>
+    <string name="comanda_categoria_entradas">Entradas</string>
+    <string name="comanda_categoria_fondos">Fondos</string>
+    <string name="comanda_categoria_bebidas">Bebidas</string>
+    <string name="comanda_categoria_postres">Postres</string>
+    <string name="comanda_buscar_placeholder">Buscar plato, ingrediente o código…</string>
+    <string name="comanda_plato_ceviche">Ceviche Clásico La Casa Blanca</string>
+    <string name="comanda_plato_ceviche_desc">Pescado del día, camote glaseado y choclo tierno.</string>
+    <string name="comanda_plato_tiradito">Tiradito al Ají Amarillo</string>
+    <string name="comanda_plato_tiradito_desc">Láminas de corvina, crema de ají amarillo y canchita.</string>
+    <string name="comanda_precio_ceviche">S/ 48.00</string>
+    <string name="comanda_precio_tiradito">S/ 46.00</string>
+    <string name="comanda_agregar">Agregar</string>
+    <string name="comanda_pedido_titulo">Pedido actual</string>
+    <string name="comanda_pedido_subtitulo">Comanda nueva</string>
+    <string name="comanda_pedido_vacio">Aún no hay platos en el pedido.</string>
+    <string name="comanda_subtotal">Subtotal</string>
+    <string name="comanda_monto_cero">S/ 0.00</string>
+    <string name="comanda_confirmar">Confirmar y Enviar</string>
+    <string name="comanda_confirmar_deshabilitado">Agrega al menos un plato para enviar la comanda.</string>
+    <string name="comanda_salir_sin_liberar">Salir sin liberar</string>
+
+    <!-- Catalogo y carrito (PRB-38) -->
+    <string name="comanda_categoria_todas">Todas</string>
+    <string name="comanda_categoria_otros">Otros</string>
+    <string name="comanda_catalogo_error">No se pudo cargar el catálogo.</string>
+    <string name="comanda_catalogo_vacio">No hay platos disponibles en la carta.</string>
+    <string name="comanda_no_disponible">No disponible</string>
+    <string name="comanda_igv">IGV (18%)</string>
+    <string name="comanda_total">Total</string>
+    <string name="comanda_enviando">Enviando…</string>
+    <string name="comanda_carrito_precio">%1$s c/u · %2$s</string>
+    <string name="comanda_cantidad_cd">Cantidad: %1$d</string>
+    <plurals name="comanda_contador_items">
+        <item quantity="one">%1$d ítem</item>
+        <item quantity="other">%1$d ítems</item>
+    </plurals>
+
+    <!-- Checkout flotante y bottom sheet (rediseno PRB-38) -->
+    <string name="checkout_total">Total: %1$s</string>
+    <string name="checkout_ver_carrito">Ver Carrito</string>
+    <string name="checkout_ver_pedido">Ver pedido</string>
+    <string name="checkout_abrir_carrito_cd">Abrir el carrito: %1$s, total %2$s</string>
+    <string name="carrito_sheet_titulo">Tu pedido</string>
+    <string name="carrito_sheet_subtitulo">Revisa los platos y confirma la comanda.</string>
+    <string name="carrito_sheet_contador">%1$s · Revisa los platos y confirma la comanda.</string>
+    <string name="carrito_sheet_cerrar">Cerrar carrito</string>
+    <string name="carrito_vacio_mensaje">Tu pedido está vacío. Agrega platos para comenzar</string>
+    <string name="carrito_vacio_icono_cd">Carrito de compras vacío</string>
+    <string name="cd_cantidad_plato">Cantidad en el pedido: %1$d</string>
+    <string name="cd_drag_handle">Arrastra hacia abajo para cerrar el carrito</string>
+
+    <!-- Dialogos de envio de pedido (PRB-38) -->
+    <string name="comanda_pedido_enviado_titulo">¡Pedido enviado a cocina!</string>
+    <string name="comanda_pedido_enviado_subtitulo">La cocina ya recibió la comanda.</string>
+    <string name="comanda_pedido_enviado_mensaje">Mesa %1$d · Pedido #%2$d</string>
+    <string name="comanda_pedido_enviado_total">Total: %1$s</string>
+    <string name="comanda_pedido_enviado_volver">Volver al Mapa</string>
+    <string name="comanda_error_envio_titulo">No se pudo enviar el pedido</string>
+    <string name="comanda_error_envio_red">Sin conexión. El pedido quedó en cola y se enviará automáticamente cuando vuelva la red.</string>
+    <string name="comanda_error_envio_conflicto">La mesa ya fue tomada por otro mesero. Actualiza el mapa e inténtalo de nuevo.</string>
+    <string name="comanda_error_envio_bloqueado">La mesa está bloqueada temporalmente (por ejemplo, por un cobro en curso). Espera unos minutos e inténtalo de nuevo.</string>
+    <string name="comanda_error_envio_validacion">Revisa las cantidades del pedido e inténtalo de nuevo.</string>
+    <string name="comanda_error_envio_generico">Ocurrió un error al enviar el pedido. Inténtalo de nuevo.</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="comanda_nota_titulo">Nota para %1$s</string>
+    <string name="comanda_nota_hint">Ej. sin picante, sin ají</string>
+    <string name="comanda_nota_guardar">Guardar</string>
+    <string name="comanda_nota_etiqueta">Nota: %1$s</string>
+    <string name="cd_nota_producto">Agregar o editar la nota de %1$s</string>
+    <string name="cd_nota">Agregar o editar la nota del plato</string>
+
+    <!-- Accesibilidad del catalogo y carrito (PRB-38) -->
+    <string name="cd_agregar_producto">Agregar %1$s al pedido</string>
+    <string name="cd_imagen_producto">Fotografía de %1$s</string>
+    <string name="cd_aumentar_producto">Agregar una unidad de %1$s</string>
+    <string name="cd_disminuir_producto">Quitar una unidad de %1$s</string>
+    <string name="cd_eliminar_producto">Eliminar %1$s del pedido</string>
+    <string name="cd_categoria">Filtrar por %1$s</string>
+    <string name="cd_disminuir">Quitar una unidad</string>
+    <string name="cd_aumentar">Agregar una unidad</string>
+    <string name="cd_eliminar">Eliminar plato</string>
+    <string name="cd_agregar_ceviche">Agregar Ceviche Clásico a la comanda</string>
+    <string name="cd_agregar_tiradito">Agregar Tiradito al Ají Amarillo a la comanda</string>
+    <string name="cd_imagen_ceviche">Fotografía del Ceviche Clásico</string>
+    <string name="cd_imagen_tiradito">Fotografía del Tiradito al Ají Amarillo</string>
+
+    <!-- Liberar mesa (PRB-39) -->
+    <string name="dialogo_liberar_titulo">¿Liberar mesa?</string>
+    <string name="dialogo_liberar_mensaje">Si sales ahora, la mesa quedará disponible para otros meseros. ¿Estás seguro?</string>
+    <string name="dialogo_liberar_confirmar">Sí, liberar</string>
+    <string name="dialogo_liberar_cancelar">Cancelar</string>
+    <string name="dialogo_liberar_progreso">Liberando mesa…</string>
+    <string name="dialogo_liberar_icono_cd">Advertencia: la mesa quedará disponible para otros meseros</string>
+
+    <!-- Mesa ATENDIDA sin pedido enviado (PRB-83) -->
+    <string name="dialogo_atendida_titulo">Mesa en atención (Sin pedido)</string>
+    <string name="dialogo_atendida_mensaje">Esta mesa está abierta pero no se ha enviado ningún pedido a cocina. ¿Qué deseas hacer?</string>
+    <string name="dialogo_atendida_retomar">Retomar comanda</string>
+    <string name="dialogo_atendida_liberar">Liberar mesa</string>
+    <string name="dialogo_atendida_liberar_mensaje">Se perderá el carrito actual de esta mesa y quedará disponible para otros meseros. ¿Deseas continuar?</string>
+    <string name="dialogo_atendida_icono_cd">Mesa en atención sin pedido enviado</string>
+    <string name="mesa_liberada">Mesa liberada</string>
+
+    <!-- Pedir cuenta (PRB-83) -->
+    <string name="comanda_pedir_cuenta">Pedir Cuenta</string>
+    <string name="comanda_cuenta_solicitando">Solicitando cuenta…</string>
+    <string name="comanda_cuenta_titulo">Cuenta solicitada</string>
+    <string name="comanda_cuenta_mensaje">Cuenta solicitada a caja</string>
+    <string name="comanda_cuenta_detalle">Mesa %1$d · La caja fue notificada</string>
+    <string name="comanda_cuenta_volver">Volver al mapa</string>
+    <string name="comanda_cuenta_icono_cd">Cuenta solicitada correctamente</string>
+    <string name="comanda_cuenta_error_titulo">No se pudo pedir la cuenta</string>
+    <string name="comanda_cuenta_error_conflicto">La mesa cambió de estado. Actualiza el mapa e inténtalo de nuevo.</string>
+    <string name="comanda_cuenta_error_bloqueado">La mesa está bloqueada temporalmente. Espera unos minutos e inténtalo de nuevo.</string>
+    <string name="comanda_cuenta_error_generico">Ocurrió un error al pedir la cuenta. Inténtalo de nuevo.</string>
+
+    <!-- Ver pedido existente / modo lectura (PRB-83) -->
+    <string name="comanda_badge_lectura">Pedido existente</string>
+    <string name="comanda_ya_pedido">Ya pedido</string>
+    <string name="comanda_agregar_mas">Agregar más platos</string>
+    <string name="comanda_confirmar_ampliacion">Agregar a la comanda</string>
+    <string name="comanda_confirmar_ampliacion_deshabilitado">Agrega al menos un plato nuevo para ampliar la comanda.</string>
+    <string name="comanda_plato_sin_nombre">Plato #%1$d</string>
+    <string name="carrito_sheet_titulo_lectura">Pedido de la mesa</string>
+    <string name="carrito_sheet_contador_lectura">%1$s · Revisa el pedido y amplía la comanda.</string>
+    <string name="carrito_vacio_lectura">Esta mesa aún no tiene platos registrados.</string>
+    <string name="comanda_pedido_existente_error_titulo">No se pudo cargar el pedido</string>
+    <string name="comanda_pedido_existente_error_red">No se pudo conectar con el servidor. Revisa la red local e inténtalo de nuevo.</string>
+    <string name="comanda_pedido_existente_error_generico">No se pudo cargar el pedido de la mesa. Inténtalo de nuevo.</string>
+    <string name="comanda_pedido_existente_seguir">Seguir agregando</string>
+
+    <!-- Anulacion de platos enviados (PRB-77) -->
+    <string name="anular_plato_titulo">¿Anular este plato?</string>
+    <string name="anular_plato_mensaje">Se descontará del total y se avisará a cocina.</string>
+    <string name="anular_plato_detalle">%1$d × %2$s = %3$s</string>
+    <string name="anular_plato_confirmar">Anular</string>
+    <string name="anular_plato_cancelar">Cancelar</string>
+    <string name="anular_plato_progreso">Anulando plato…</string>
+    <string name="anular_plato_icono_cd">Advertencia: el plato se quitará del pedido</string>
+    <string name="anular_plato_exito">Plato anulado</string>
+    <string name="anular_plato_error_titulo">No se pudo anular el plato</string>
+    <string name="anular_plato_error_servido">Este plato ya fue servido y no se puede anular.</string>
+    <string name="anular_plato_error_red">No se pudo conectar con el servidor. Revisa la red local e inténtalo de nuevo.</string>
+    <string name="anular_plato_error_generico">Ocurrió un error al anular el plato. Inténtalo de nuevo.</string>
+    <string name="cd_anular_producto">Anular %1$s</string>
+    <string name="cd_anular">Anular plato</string>
+
+    <!-- Bloqueo rapido con PIN (PRB-81) -->
+    <string name="bloqueo_titulo">Pantalla bloqueada</string>
+    <string name="bloqueo_subtitulo">Ingresa tu PIN de 4 dígitos para continuar</string>
+    <string name="bloqueo_sesion">Sesión de %1$s</string>
+    <string name="bloqueo_pin_demo">PIN de demostración: %1$s</string>
+    <string name="bloqueo_borrar">Borrar último dígito</string>
+    <string name="bloqueo_tecla_0">0</string>
+    <string name="bloqueo_tecla_1">1</string>
+    <string name="bloqueo_tecla_2">2</string>
+    <string name="bloqueo_tecla_3">3</string>
+    <string name="bloqueo_tecla_4">4</string>
+    <string name="bloqueo_tecla_5">5</string>
+    <string name="bloqueo_tecla_6">6</string>
+    <string name="bloqueo_tecla_7">7</string>
+    <string name="bloqueo_tecla_8">8</string>
+    <string name="bloqueo_tecla_9">9</string>
+    <string name="bloqueo_puntos_descripcion">Dígitos del PIN</string>
+    <string name="bloqueo_puntos_cd">%1$d de %2$d dígitos ingresados</string>
+    <string name="bloqueo_error_pin">PIN incorrecto. Inténtalo de nuevo.</string>
+    <string name="bloqueo_error_red">No se pudo conectar con el servidor. Revisa la red local e inténtalo de nuevo.</string>
+    <string name="bloqueo_error_bloqueado">Cuenta bloqueada temporalmente tras varios intentos fallidos. Inténtalo de nuevo en 15 minutos.</string>
+    <string name="bloqueo_error_sesion">Tu sesión expiró. Vuelve a ingresar.</string>
+    <string name="bloqueo_error_generico">Ocurrió un error al verificar el PIN. Inténtalo de nuevo.</string>
+    <string name="bloqueo_verificando">Verificando PIN…</string>
+    <string name="bloqueo_atras_bloqueado">Ingresa tu PIN para desbloquear la pantalla.</string>
+    <string name="accion_bloquear">Bloquear</string>
+    <string name="cd_bloquear">Bloquear la pantalla</string>
+
+    <!-- Accesibilidad -->
+    <string name="cd_actualizar">Actualizar la lista de mesas</string>
+    <string name="cd_cerrar_sesion">Cerrar sesión</string>
+    <string name="cd_capacidad">Capacidad de la mesa</string>
+    <string name="cd_volver">Volver</string>
+
+    <!-- Perfil del mesero (PRB-83) -->
+    <string name="perfil_titulo">Mi Perfil</string>
+    <string name="perfil_avatar_cd">Avatar del mesero</string>
+    <string name="perfil_nombre_vacio">Mesero</string>
+    <string name="perfil_rol_mozo">MOZO</string>
+    <string name="cd_abrir_perfil">Abrir mi perfil</string>
+    <string name="perfil_datos_sesion">Datos de la sesión</string>
+    <string name="perfil_usuario">Usuario</string>
+    <string name="perfil_terminal">Terminal</string>
+    <string name="perfil_turno">Turno</string>
+    <string name="perfil_fecha">Fecha</string>
+    <string name="perfil_no_asignado">No asignado</string>
+<string name="perfil_aviso_red">Sin conexión. Se muestran los datos guardados de la sesión.</string>
+    <string name="perfil_desc_claro">Fondo claro de alto contraste para salón muy iluminado.</string>
+    <string name="perfil_desc_oscuro">Fondo oscuro de bajo deslumbramiento, ideal para salón nocturno.</string>
+    <string name="perfil_desc_automatico">Sigue el modo del dispositivo.</string>
+    <string name="perfil_cd_tema">Tema %1$s</string>
+
+    <!-- Cobro en tablet (PRB-56) -->
+    <string name="cobro_titulo">Cobrar Mesa %1$d</string>
+    <string name="cobro_cargando">Cargando cuenta…</string>
+    <string name="cobro_reintentar">Reintentar</string>
+    <string name="cobro_resumen_titulo">Resumen de cuenta</string>
+    <string name="cobro_resumen_vacio">No hay platos en la cuenta.</string>
+    <string name="cobro_subtotal">Subtotal</string>
+    <string name="cobro_igv">IGV (18%)</string>
+    <string name="cobro_total">Total</string>
+    <string name="cobro_propina_sugerida">Propina sugerida: %1$s</string>
+    <string name="cobro_medios_pago">Medios de pago</string>
+    <string name="cobro_efectivo">Efectivo</string>
+    <string name="cobro_yape">Yape</string>
+    <string name="cobro_plin">Plin</string>
+    <string name="cobro_tarjeta">Tarjeta</string>
+    <string name="cobro_metodo_otro">Otro</string>
+    <string name="cobro_monto_recibido">Monto recibido</string>
+    <string name="cobro_monto_pago">Monto del pago</string>
+    <string name="cobro_monto_a_cobrar">Saldo pendiente: %1$s</string>
+    <string name="cobro_vuelto">Vuelto: %1$s</string>
+    <string name="cobro_referencia">Número de operación</string>
+    <string name="cobro_propina">Propina (opcional)</string>
+    <string name="cobro_agregar_pago">Agregar pago</string>
+    <string name="cobro_pagos_titulo">Pagos agregados</string>
+    <string name="cobro_sin_pagos">Aún no hay pagos agregados.</string>
+    <string name="cobro_pagado">Pagado: %1$s</string>
+    <string name="cobro_saldo_pendiente">Saldo pendiente: %1$s</string>
+    <string name="cobro_total_a_pagar">Total a pagar: %1$s</string>
+    <string name="cobro_barra_pagado_saldo">Pagado %1$s · Saldo %2$s</string>
+    <string name="cobro_confirmar">Confirmar cobro</string>
+    <string name="cobro_linea_cantidad">x%1$d</string>
+    <string name="cobro_linea_precio">%1$s c/u</string>
+    <!-- Descuentos (PRB-80) -->
+    <string name="cobro_aplicar_descuento">Aplicar descuento</string>
+    <string name="cobro_descuento_corto">Descuento</string>
+    <string name="cobro_editar_descuento">Editar desc.</string>
+    <string name="cobro_cambiar_descuento">Cambiar descuento</string>
+    <string name="cobro_descuento_titulo">Aplicar descuento</string>
+    <string name="cobro_descuento_mensaje">Elige el tipo de descuento e ingresa el valor para esta mesa.</string>
+    <string name="cobro_descuento_porcentaje_opcion">Porcentaje (%)</string>
+    <string name="cobro_descuento_monto_opcion">Monto fijo (S/)</string>
+    <string name="cobro_descuento_valor_porcentaje">Valor del descuento</string>
+    <string name="cobro_descuento_valor_monto">Monto del descuento</string>
+    <string name="cobro_descuento_linea">Descuento (%1$s): -%2$s</string>
+    <string name="cobro_descuento_porcentaje">%1$s%%</string>
+    <string name="cobro_descuento_monto_fijo">monto fijo</string>
+    <string name="cobro_descuento_aplicar">Aplicar</string>
+    <string name="cobro_descuento_quitar">Quitar descuento</string>
+    <string name="cobro_descuento_error">Ingresa un valor válido. El porcentaje debe estar entre 1 y 100 y el monto no puede superar el total.</string>
+    <string name="cobro_descuento_error_pagado">El descuento deja el total por debajo de lo que ya se pagó. Ajusta o elimina un pago.</string>
+    <string name="cd_descuento_icono">Descuento aplicado a la cuenta</string>
+    <string name="cd_eliminar_pago">Eliminar pago de %1$s</string>
+    <string name="cd_eliminar_pago_generico">Eliminar pago</string>
+    <string name="cobro_dividir_titulo">Dividir cuenta</string>
+    <string name="cobro_dividir_descripcion">Actívalo para repartir el total en partes iguales.</string>
+    <string name="cobro_dividir_resumen">%1$d comensales · Total %2$s</string>
+    <string name="cobro_dividir_dialogo_mensaje">Indica cuántas personas comparten la cuenta. El residuo de los céntimos se reparte en las últimas cuotas para que la suma sea exacta.</string>
+    <string name="cobro_dividir_comensales">Número de personas</string>
+    <string name="cobro_dividir_confirmar">Calcular cuotas</string>
+    <string name="cobro_dividir_error">Ingresa un número entre 2 y 50.</string>
+    <string name="cobro_comensal">Comensal %1$d</string>
+    <string name="cd_dividir_cuenta">Activar o desactivar la división de la cuenta</string>
+    <string name="cd_dividir_cuenta_icono">Personas compartiendo la cuenta</string>
+    <string name="cd_error_icono">Advertencia</string>
+    <string name="cobro_error_titulo">No se pudo completar el cobro</string>
+    <string name="cobro_error_carga_titulo">No se pudo cargar la cuenta</string>
+    <string name="cobro_error_carga">No se pudo cargar la cuenta de la mesa.</string>
+    <string name="cobro_error_red">No se pudo conectar con el servidor. Revisa la red local e inténtalo de nuevo.</string>
+    <string name="cobro_error_sesion">Tu sesión expiró. Vuelve a ingresar.</string>
+    <string name="cobro_error_validacion">Completa los pagos para cubrir el total de la cuenta.</string>
+    <string name="cobro_error_monto">Ingresa un monto válido.</string>
+    <string name="cobro_error_monto_excede">El monto no puede superar el saldo pendiente.</string>
+    <string name="cobro_error_sin_saldo">El saldo pendiente es cero.</string>
+    <string name="cobro_error_referencia">Ingresa el número de operación.</string>
+    <string name="cobro_error_comensales">El número de personas debe estar entre 2 y 50.</string>
+    <string name="cobro_error_conflicto">La mesa cambió de estado. Actualiza la cuenta e inténtalo de nuevo.</string>
+    <string name="cobro_error_conflicto_pagada">La cuenta ya fue pagada. Actualiza el mapa de mesas para ver su estado.</string>
+    <string name="cobro_error_conflicto_pedido">El pedido cambió de estado. Vuelve a intentarlo.</string>
+    <string name="cobro_error_conflicto_pagada_pedido">El pedido ya fue cobrado. Vuelve a Pedidos para actualizar la lista.</string>
+    <string name="cobro_error_bloqueado">El cobro está bloqueado temporalmente. Espera unos minutos e inténtalo de nuevo.</string>
+    <string name="cobro_error_servidor">Ocurrió un error en el servidor. Inténtalo de nuevo.</string>
+    <string name="cobro_error_desconocido">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
+    <string name="cobro_exito_titulo">Cobro exitoso</string>
+    <string name="cobro_exito_mensaje">Mesa %1$d · Cobro registrado</string>
+    <string name="cobro_exito_total">Total cobrado: %1$s</string>
+    <string name="cobro_exito_volver">Volver al mapa</string>
+    <!-- Cobro de pedido sin mesa / delivery (PRB-88, Fase 5) -->
+    <string name="cobro_titulo_pedido">Cobrar Pedido #%1$d</string>
+    <string name="cobro_exito_mensaje_pedido">Pedido #%1$d · Cobro registrado</string>
+    <string name="cobro_exito_mensaje_pedido_cliente">Pedido #%1$d · %2$s · Cobro registrado</string>
+    <string name="cobro_exito_volver_pedidos">Volver a Pedidos</string>
+    <string name="cobro_salir_titulo">¿Salir sin cobrar?</string>
+    <string name="cobro_salir_mensaje">La mesa seguirá ocupada. ¿Deseas salir sin registrar el cobro?</string>
+    <string name="cobro_salir_confirmar">Salir</string>
+    <string name="cobro_salir_cancelar">Cancelar</string>
+    <string name="cobro_salir_icono_cd">Advertencia: la mesa seguirá ocupada</string>
+
+    <!-- Cobro desde la comanda (PRB-56) -->
+    <!-- Impresion de pre-cuenta (PRB-73 / PRB-109) -->
+    <string name="impresion_imprimir">Imprimir</string>
+    <string name="impresion_reimprimir">Reimprimir</string>
+    <string name="impresion_reintentar">Reintentar</string>
+    <string name="impresion_encolada">Enviado a la cola de impresión</string>
+    <string name="impresion_error_conexion">Error de conexión</string>
+    <string name="impresion_error">No se pudo imprimir</string>
+    <string name="impresion_sesion_expirada">Tu sesión expiró. Vuelve a ingresar.</string>
+    <string name="impresion_estado_en_cola">En cola de impresión…</string>
+    <string name="impresion_estado_impreso">Impreso (confirmado por la cola)</string>
+    <string name="impresion_estado_fallido">No se pudo imprimir: %1$s</string>
+    <string name="impresion_estado_fallido_sin_mensaje">No se pudo imprimir</string>
+    <string name="impresion_estado_sin_confirmacion">La impresora no confirmó el trabajo. Revisa la ticketera y reintenta.</string>
+    <string name="impresion_estado_desconocido">Estado de impresión desconocido</string>
+    <string name="impresion_estado_con_demo">%1$s · Datos de demostración</string>
+    <string name="comanda_cobrar">Cobrar</string>
+    <string name="comanda_cobrar_ahora">Cobrar ahora</string>
+
+    <!-- Estado de preparacion por plato (PRB-76) -->
+    <string name="estado_plato_pendiente">Pendiente</string>
+    <string name="estado_plato_preparacion">En preparación</string>
+    <string name="estado_plato_listo">Listo</string>
+    <string name="estado_plato_servido">Servido</string>
+    <string name="estado_plato_anulado">Anulado</string>
+    <string name="estado_plato_desconocido">Estado desconocido</string>
+    <string name="cd_estado_plato">Estado del plato: %1$s</string>
+
+    <!-- Modificadores por plato (PRB-92) -->
+    <string name="modificadores_titulo">Personaliza tu plato</string>
+    <string name="modificadores_subtitulo">Elige los modificadores. Puedes marcar varios; el precio se actualiza al instante.</string>
+    <string name="modificadores_agregar">Agregar al pedido</string>
+    <string name="modificadores_cancelar">Cancelar</string>
+    <string name="modificadores_total">Total del plato</string>
+    <string name="modificadores_precio_extra">+ %1$s</string>
+    <string name="modificadores_icono_cd">Modificadores del plato</string>
+    <string name="cd_modificador_precio">%1$s, precio adicional %2$s</string>
+    <string name="comanda_modificadores_extra">%1$s (+%2$s)</string>
+    <string name="cd_modificadores_linea">Modificadores: %1$s</string>
+    <string name="cd_modificadores_producto">Elegir los modificadores de %1$s</string>
+
+    <!-- Pedidos para llevar / delivery (PRB-94) -->
+    <string name="para_llevar_accion">Para Llevar</string>
+    <string name="cd_para_llevar">Iniciar un pedido para llevar</string>
+    <string name="para_llevar_dialogo_titulo">Pedido para llevar</string>
+    <string name="para_llevar_dialogo_mensaje">Ingresa el nombre del cliente para identificar el pedido en cocina y en caja.</string>
+    <string name="para_llevar_campo_nombre">Nombre del cliente</string>
+    <string name="para_llevar_campo_error">Ingresa el nombre del cliente</string>
+    <string name="para_llevar_continuar">Continuar</string>
+    <string name="para_llevar_icono_cd">Pedido para llevar</string>
+    <string name="comanda_barra_titulo_para_llevar">Detalle del Pedido</string>
+    <string name="comanda_titulo_para_llevar">Para Llevar: %1$s</string>
+    <string name="comanda_badge_para_llevar">Para llevar</string>
+    <string name="carrito_sheet_titulo_para_llevar">Pedido para llevar</string>
+    <string name="comanda_pedido_enviado_mensaje_llevar">Para llevar: %1$s · Pedido #%2$d</string>
+    <string name="para_llevar_pedido_enviado">Pedido para llevar enviado a cocina · #%1$d</string>
+
+    <!-- Navegacion principal (PRB-88) -->
+    <string name="nav_salon">Salón</string>
+    <string name="nav_pedidos">Pedidos</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="cd_nav_salon">Ir a Salón</string>
+    <string name="cd_nav_pedidos">Ir a Pedidos</string>
+    <string name="cd_nav_perfil">Ir a Perfil</string>
+    <string name="nav_detalle_pendiente_cobro_titulo">Tienes un cobro abierto</string>
+    <string name="nav_detalle_pendiente_comanda_titulo">Tienes una comanda abierta</string>
+    <string name="nav_detalle_pendiente_mensaje">Dejaste una operación sin cerrar en %1$s. ¿Quieres volver a ella o descartarla para continuar?</string>
+    <string name="nav_detalle_ir_pendiente">Ir a la actual</string>
+    <string name="nav_detalle_descartar">Descartar y abrir</string>
+
+    <!-- Pedidos activos (PRB-88, Fase 6) -->
+    <string name="pedidos_titulo">Pedidos</string>
+    <string name="pedidos_filtro_todos">Todos</string>
+    <string name="pedidos_filtro_mesa">Mesa</string>
+    <string name="pedidos_filtro_para_llevar">Para Llevar</string>
+    <string name="pedidos_numero">Pedido #%1$d</string>
+    <string name="pedidos_origen_mesa">Mesa %1$d</string>
+    <string name="pedidos_origen_mesa_sin_numero">Mesa</string>
+    <string name="pedidos_origen_para_llevar">Para Llevar: %1$s</string>
+    <string name="pedidos_origen_para_llevar_sin_cliente">Para Llevar</string>
+    <string name="pedidos_origen_delivery">Delivery: %1$s</string>
+    <string name="pedidos_origen_delivery_sin_cliente">Delivery</string>
+    <string name="pedidos_estado_pendiente">Pendiente</string>
+    <string name="pedidos_estado_en_preparacion">En preparación</string>
+    <string name="pedidos_estado_listo">Listo</string>
+    <string name="pedidos_estado_servido">Servido</string>
+    <string name="pedidos_estado_desconocido">Estado desconocido</string>
+    <string name="pedidos_total">Total: %1$s</string>
+    <string name="pedidos_cobrar">Cobrar</string>
+    <string name="cd_cobrar_pedido">Cobrar pedido #%1$d</string>
+    <string name="pedidos_vacio">No hay pedidos activos</string>
+    <string name="pedidos_vacio_ayuda">Los pedidos nuevos aparecerán aquí.</string>
+    <string name="pedidos_error">No se pudieron cargar los pedidos</string>
+    <string name="pedidos_actualizados">Pedidos actualizados</string>
+    <string name="cd_actualizar_pedidos">Actualizar la lista de pedidos</string>
+    <string name="pedidos_actualizar">Actualizar</string>
+    <string name="perfil_apariencia">Apariencia</string>
+    <string name="perfil_apariencia_subtitulo">Tema visual de la aplicación</string>
+    <string name="perfil_tema_claro">Claro</string>
+    <string name="perfil_tema_claro_desc">Marea Diurna</string>
+    <string name="perfil_tema_oscuro">Oscuro</string>
+    <string name="perfil_tema_oscuro_desc">Marea Nocturna</string>
+    <string name="perfil_tema_auto">Automático</string>
+    <string name="perfil_tema_auto_desc">Según sistema</string>
+    <string name="ajustes_equipo_titulo">Ajustes de equipo</string>
+    <string name="ajustes_equipo_subtitulo">Servidor y terminal de esta tablet</string>
+    <string name="ajustes_equipo_abrir_cd">Abrir ajustes de equipo</string>
+    <string name="ajustes_equipo_url">URL del servidor</string>
+    <string name="ajustes_equipo_url_ayuda">En producción usa https:// y termina la URL con una barra.</string>
+    <string name="ajustes_equipo_terminal">Código de terminal</string>
+    <string name="ajustes_equipo_terminal_ayuda">Se validará al iniciar sesión.</string>
+    <string name="ajustes_equipo_guardar">Guardar</string>
+    <string name="ajustes_equipo_guardando">Guardando…</string>
+    <string name="ajustes_equipo_guardado">Configuración guardada. Las próximas peticiones y el siguiente inicio de sesión usarán estos datos.</string>
+    <string name="ajustes_equipo_error_url_vacia">Escribe la URL del servidor.</string>
+    <string name="ajustes_equipo_error_url_sin_esquema">Incluye el esquema, por ejemplo https://.</string>
+    <string name="ajustes_equipo_error_url_esquema">La URL debe usar https en producción.</string>
+    <string name="ajustes_equipo_error_url_host">La URL no tiene un host válido.</string>
+    <string name="ajustes_equipo_error_url_credenciales">La URL no debe incluir usuario ni contraseña.</string>
+    <string name="ajustes_equipo_error_url_consulta">La URL no debe incluir parámetros de consulta.</string>
+    <string name="ajustes_equipo_error_url_formato">La URL no tiene un formato válido.</string>
+    <string name="ajustes_equipo_error_terminal_vacio">Escribe el código de terminal.</string>
+    <string name="ajustes_equipo_error_terminal_formato">Usa letras, números o guiones (de 2 a 30 caracteres).</string>
+    <string name="ajustes_equipo_error_guardar">No se pudo guardar la configuración. Inténtalo otra vez.</string>
+</resources>

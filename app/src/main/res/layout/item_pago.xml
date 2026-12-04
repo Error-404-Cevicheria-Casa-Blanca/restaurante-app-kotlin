@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_item_carrito"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <FrameLayout
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_icon_box_cy">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_cobrar_marea"
+            app:tint="@color/marea_cyh" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/textoMetodoPago"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/inter_bold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/marea_tx"
+        android:textSize="14.5sp"
+        tools:text="Efectivo" />
+
+    <TextView
+        android:id="@+id/textoMontoPago"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:fontFamily="@font/plus_jakarta_sans_extrabold"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/marea_tx"
+        android:textSize="16sp"
+        tools:text="S/ 100.00" />
+
+    <ImageButton
+        android:id="@+id/btnEliminarPago"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_btn_danger_icon"
+        android:contentDescription="@string/cd_eliminar_pago_generico"
+        android:padding="11dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_marea_close"
+        app:tint="@color/sem_err_c" />
+</LinearLayout>

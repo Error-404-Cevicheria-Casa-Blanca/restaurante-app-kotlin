@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El token JWT cifrado NO se respalda: la clave vive en el Keystore del dispositivo. -->
+<full-backup-content>
+    <exclude
+        domain="file"
+        path="datastore/sesion_mesero.preferences_pb" />
+</full-backup-content>

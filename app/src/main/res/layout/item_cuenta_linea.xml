@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/textoCantidadLinea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans_extrabold"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:minWidth="30dp"
+            android:textColor="@color/marea_cyh"
+            android:textSize="14.5sp"
+            tools:text="2x" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textoNombreLinea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:breakStrategy="simple"
+                android:ellipsize="end"
+                android:fontFamily="@font/inter_semibold"
+                android:hyphenationFrequency="none"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:textColor="@color/marea_tx"
+                android:textSize="14.5sp"
+                tools:text="Tiradito al Ají Amarillo" />
+
+            <TextView
+                android:id="@+id/textoPrecioLinea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/inter"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/marea_tx2"
+                android:textSize="12sp"
+                tools:text="S/ 46.00 c/u" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textoSubtotalLinea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans_extrabold"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/marea_tx"
+            android:textSize="14.5sp"
+            tools:text="S/ 92.00" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/marea_line" />
+</LinearLayout>
