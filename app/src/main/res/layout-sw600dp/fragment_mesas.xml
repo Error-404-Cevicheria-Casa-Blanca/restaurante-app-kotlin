@@ -107,13 +107,14 @@
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/tabsZonas"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:background="@drawable/bg_contenedor_zonas"
                 android:padding="5dp"
                 app:tabBackground="@drawable/selector_tab_zona"
                 app:tabGravity="start"
                 app:tabIndicatorHeight="0dp"
+                app:tabMaxWidth="0dp"
                 app:tabMinWidth="0dp"
                 app:tabMode="scrollable"
                 app:tabPaddingEnd="16dp"

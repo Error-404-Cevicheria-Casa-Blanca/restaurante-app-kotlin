@@ -1,9 +1,11 @@
 package com.lacasablanca.mesero.ui.salon
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import com.google.android.material.tabs.TabLayout
 import com.lacasablanca.mesero.R
@@ -42,6 +44,22 @@ internal object SalonFiltrosMarea {
     ) {
         val contexto = tabsZonas.context
         val conteoPorZona = estado.mesas.groupingBy { it.ubicacion }.eachCount()
+        val indiceActivo = indiceActivo(estado)
+
+        // Con la misma lista y orden de zonas solo se refresca el texto (y el
+        // contador): no se destruyen las pestañas ni se pierde el scrollX que
+        // provoca el polling cada pocos segundos.
+        if (mismaEstructura(tabsZonas, estado.zonas)) {
+            actualizarTextos(tabsZonas, contexto, estado.zonas, conteoPorZona)
+            if (tabsZonas.selectedTabPosition != indiceActivo) {
+                tabsZonas.getTabAt(indiceActivo)?.select()
+            }
+            return
+        }
+
+        val scrollPrevio = tabsZonas.scrollX
+        val tagSeleccionadoPrevio =
+            tabsZonas.getTabAt(tabsZonas.selectedTabPosition)?.tag as? String
 
         tabsZonas.removeAllTabs()
         tabsZonas.addTab(
@@ -50,25 +68,54 @@ internal object SalonFiltrosMarea {
                 .setTag(null),
         )
         estado.zonas.forEach { zona ->
-            val textoTab = contexto.getString(
-                R.string.zona_con_contador,
-                zona,
-                conteoPorZona[zona] ?: 0,
-            )
             tabsZonas.addTab(
                 tabsZonas.newTab()
-                    .setText(textoTab)
+                    .setText(textoZona(contexto, zona, conteoPorZona[zona] ?: 0))
                     .setTag(zona),
             )
         }
 
-        val indiceActivo = if (estado.zonaSeleccionada == null) {
-            0
+        val tabActivo = tabsZonas.getTabAt(indiceActivo)
+        tabActivo?.select()
+        // Tras un removeAllTabs el TabLayout aún no está medido; se actúa
+        // cuando termina el layout. Si la selección sigue igual se restaura el
+        // scroll previo; si cambió, select() deja visible la pestaña activa.
+        if (tagSeleccionadoPrevio == estado.zonaSeleccionada) {
+            tabsZonas.doOnLayout { tabsZonas.scrollTo(scrollPrevio, 0) }
         } else {
-            val pos = estado.zonas.indexOf(estado.zonaSeleccionada)
-            if (pos >= 0) pos + 1 else 0
+            tabActivo?.let { tab -> tabsZonas.doOnLayout { tab.select() } }
         }
-        tabsZonas.getTabAt(indiceActivo)?.select()
+    }
+
+    /** Misma cantidad, mismo orden y mismos tags (la ubicación exacta) que ya están pintados. */
+    private fun mismaEstructura(tabsZonas: TabLayout, zonas: List<String>): Boolean {
+        if (tabsZonas.tabCount != zonas.size + 1) return false
+        if (tabsZonas.getTabAt(0)?.tag != null) return false
+        return zonas.indices.all { indice ->
+            (tabsZonas.getTabAt(indice + 1)?.tag as? String) == zonas[indice]
+        }
+    }
+
+    private fun actualizarTextos(
+        tabsZonas: TabLayout,
+        contexto: Context,
+        zonas: List<String>,
+        conteoPorZona: Map<String, Int>,
+    ) {
+        tabsZonas.getTabAt(0)?.text = contexto.getString(R.string.zona_todas)
+        zonas.forEachIndexed { indice, zona ->
+            tabsZonas.getTabAt(indice + 1)?.text =
+                textoZona(contexto, zona, conteoPorZona[zona] ?: 0)
+        }
+    }
+
+    private fun textoZona(contexto: Context, zona: String, total: Int): String =
+        contexto.getString(R.string.zona_con_contador, zona, total)
+
+    private fun indiceActivo(estado: MesasUiState): Int {
+        if (estado.zonaSeleccionada == null) return 0
+        val pos = estado.zonas.indexOf(estado.zonaSeleccionada)
+        return if (pos >= 0) pos + 1 else 0
     }
 
     fun renderChipsEstados(
