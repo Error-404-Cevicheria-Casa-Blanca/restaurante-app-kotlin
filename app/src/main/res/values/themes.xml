@@ -123,6 +123,9 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:hyphenationFrequency">none</item>
+        <item name="android:breakStrategy">simple</item>
     </style>
 
     <style name="Texto.Toolbar" parent="TextAppearance.Material3.TitleMedium">
